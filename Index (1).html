@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KKG PAI Kecamatan Gayamsari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#014B28;--gd:#0D2B1C;--y:#FDD142;--bg:#f5f7f4;--soft:#dfeadc;--tx:#17231c;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.script{font-family:'Dancing Script',cursive}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* bilah atas + header */
+.top{background:var(--g);color:#fff;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.top .script{font-size:20px;color:#fff}
+header{background:#fff;border-bottom:4px solid var(--y);position:sticky;top:0;z-index:30}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.logo{width:64px;height:64px;border-radius:50%;border:2px dashed var(--g);display:grid;place-items:center;font-size:12px;color:var(--g);overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand b{display:block;font-size:30px;line-height:1;color:var(--g);font-weight:800}
+.brand small{display:block;font-size:13px;line-height:1.3}.brand strong{color:var(--g);font-size:17px}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;max-width:700px}
+nav a{padding:8px 14px;border-radius:99px;font-weight:500;text-decoration:none;font-size:15px;color:var(--tx)}
+nav a.on{background:var(--g);color:#fff;font-weight:700}
+nav a:hover:not(.on){background:var(--soft)}
+#burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;background:var(--g);color:#fff;font-size:24px}
+/* halaman: semua sudah ada di DOM, ganti = toggle (tanpa loading) */
+.page{display:none}.page.on{display:block}
+.hero{background:linear-gradient(180deg,var(--soft),#eef4ec);position:relative;overflow:hidden}
+.slides{display:flex;transition:transform .45s ease;touch-action:pan-y}
+.slide{min-width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding:40px 70px}
+.slide .t{text-align:center}
+.slide .script{font-size:42px;color:var(--g);line-height:1.2}
+.slide h1{font-size:64px;line-height:1.05;color:var(--g);font-weight:800}
+.slide h2{font-size:42px;line-height:1.1;color:var(--g);font-weight:800;margin:6px 0 18px}
+.pill{display:inline-block;background:var(--y);color:var(--tx);font-weight:700;padding:16px 28px;border-radius:20px}
+.slide figure{border:6px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px #0002;aspect-ratio:16/10;background:var(--soft)}
+.slide figure img{width:100%;height:100%;object-fit:cover}
+.arr{position:absolute;top:50%;width:46px;height:46px;border-radius:50%;background:var(--gd);color:#fff;font-size:22px;transform:translateY(-50%)}
+.arr.l{left:10px}.arr.r{right:10px}
+.dots{display:flex;gap:8px;justify-content:center;padding-bottom:16px}
+.dots button{width:10px;height:10px;border-radius:50%;background:#014b2840}.dots .on{background:var(--g);width:26px;border-radius:9px}
+/* menu cepat */
+.quick{background:#fff;border-radius:var(--r);box-shadow:0 8px 24px #0001;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;padding:20px 12px;margin:-28px auto 28px;position:relative;z-index:2}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;font-weight:500;text-decoration:none;padding:6px 2px;border-radius:14px}
+.quick a:hover{background:var(--soft)}
+.quick svg{width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* tiga kolom */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:36px}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 20px #0001;overflow:hidden}
+.card>h3{background:var(--g);color:#fff;padding:18px 22px;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.card .in{padding:20px 22px}
+.btn{display:inline-block;background:var(--y);color:var(--tx);font-weight:700;padding:10px 20px;border-radius:99px;text-decoration:none;font-size:14px}
+.btn.big{padding:13px 26px;font-size:16px}.btn.dk{background:var(--g);color:#fff}
+.news{display:flex;gap:14px;margin-bottom:16px;text-decoration:none}
+.news img{width:100px;height:76px;object-fit:cover;border-radius:12px;flex:none;background:var(--soft)}
+.news b{display:block;line-height:1.3}.news small{opacity:.7}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g4 img,.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;cursor:zoom-in;background:var(--soft)}
+/* statistik + footer */
+.strip{background:var(--g);border-top:4px solid var(--y);color:#fff}
+.strip .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
+.strip .n{font-size:38px;font-weight:800;color:var(--y);line-height:1}.strip .script{font-size:28px;flex:1;min-width:240px;line-height:1.3}
+footer{background:var(--gd);color:#fff;font-size:14px;padding:28px 0 18px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+footer a{color:var(--y)}footer .c{grid-column:1/-1;border-top:1px solid #fff3;padding-top:14px}
+/* halaman dalam */
+.ph{background:var(--g);color:#fff;text-align:center;padding:48px 20px}
+.ph h1{font-size:44px;font-weight:800;line-height:1.1}.ph p{color:var(--y);font-weight:700;margin-top:8px}
+.body{max-width:1100px;margin:0 auto;padding:36px 20px 48px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.box{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 4px 14px #0001;margin-bottom:22px}
+.box h2,.body>h2{color:var(--g);font-size:24px;margin-bottom:10px}.body>h2{margin:24px 0 12px}
+.box.y{background:var(--y)}.box ol{padding-left:22px}
+.pg{text-align:center;border-top:6px solid var(--g);margin:0}.pg .av{width:130px;height:130px;border-radius:50%;background:var(--soft);margin:0 auto 12px;overflow:hidden;display:grid;place-items:center}
+.pg .av img{width:100%;height:100%;object-fit:cover}.pg em{display:block;color:var(--g);font-weight:700;font-style:normal}
+.ncard{padding:0;overflow:hidden;text-decoration:none;display:block;margin:0}.ncard img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}.ncard div{padding:16px 20px}
+.tbl{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px #0001}
+.tbl table{width:100%;border-collapse:collapse}.tbl th{background:var(--g);color:#fff;text-align:left;padding:14px 18px}.tbl td{padding:13px 18px;border-top:1px solid #0001}
+.tbl a{color:var(--g);font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.vid{aspect-ratio:16/9;border:0;border-radius:14px;width:100%}
+.more{text-align:center;margin-top:26px}
+.soon{max-width:620px;margin:60px auto;text-align:center;border-top:8px solid var(--y)}.soon h2{font-size:38px}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid #0003;border-radius:12px;font:inherit;margin-bottom:12px}
+#lb{border:0;background:#000d;width:100%;height:100%;max-width:none;max-height:none;place-items:center}#lb[open]{display:grid}
+#lb img{max-height:90vh;max-width:94vw;border-radius:12px}
+.sk{background:linear-gradient(90deg,#e6ece4,#f3f6f1,#e6ece4);background-size:200%;animation:sk 1.2s infinite;border-radius:10px;min-height:20px}@keyframes sk{to{background-position:-200%}}
+.empty{display:none!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:12px 20px;border-radius:99px;z-index:50;display:none}
+@media(max-width:1000px){.quick{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}.slide{grid-template-columns:1fr;padding:28px 52px}.slide h1{font-size:44px}.slide h2{font-size:30px}.slide .script{font-size:30px}}
+@media(max-width:860px){#burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;max-width:none;padding:12px 20px 18px;box-shadow:0 12px 20px #0002}nav.open{display:flex}nav a{padding:12px 14px}.brand b{font-size:24px}.brand small{display:none}.logo{width:52px;height:52px}.ph h1{font-size:32px}.top .wrap{justify-content:center;text-align:center}}
+@media(max-width:480px){.slide{padding:20px 44px}.arr{width:38px;height:38px}.arr.l{left:4px}.arr.r{right:4px}.quick{padding:14px 6px}.quick a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="tgl"></span><span class="script" id="moto"></span></div></div>
+<header><div class="wrap">
+  <a class="brand" href="#/beranda" data-go="beranda"><span class="logo" id="logo">LOGO</span>
+    <span><b>KKG PAI</b><small>Kelompok Kerja Guru Pendidikan Agama Islam</small><strong>Kecamatan Gayamsari</strong></span></a>
+  <button id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <nav id="nav"></nav>
+</div></header>
+
+<main>
+<section class="page on" id="p-beranda">
+  <div class="hero"><div class="slides" id="slides"></div>
+    <button class="arr l" id="prev" aria-label="Sebelumnya">‹</button><button class="arr r" id="next" aria-label="Berikutnya">›</button>
+    <div class="dots" id="dots"></div></div>
+  <div class="wrap">
+    <div class="quick" id="quick"></div>
+    <div class="cols">
+      <div class="card" id="c-berita"><h3>Berita Terbaru <a class="btn" href="#/berita" data-go="berita">Lihat Semua »</a></h3><div class="in" id="h-berita"><div class="sk" style="height:76px"></div></div></div>
+      <div class="card"><h3>Tentang KKG PAI</h3><div class="in"><p id="h-tentang" class="sk" style="height:120px"></p><p style="margin-top:16px"><a class="btn big" href="#/profil" data-go="profil">Selengkapnya »</a></p></div></div>
+      <div class="card" id="c-galeri"><h3>Galeri Kegiatan <a class="btn" href="#/galeri" data-go="galeri">Lihat Semua »</a></h3><div class="in g4" id="h-galeri"></div></div>
+    </div>
+  </div>
+  <div class="strip" id="strip"><div class="wrap" id="stats"></div></div>
+</section>
+
+<section class="page" id="p-profil"><div class="ph"><h1>Profil Organisasi</h1><p>Kelompok Kerja Guru Pendidikan Agama Islam Kecamatan Gayamsari</p></div>
+  <div class="body"><div class="box" id="b-sejarah"><h2>Sejarah dan dasar pembentukan</h2><p id="t-sejarah"></p></div>
+  <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="box y" id="b-visi"><h2>Visi</h2><p id="t-visi" style="font-weight:700"></p></div><div class="box" id="b-misi"><h2>Misi</h2><ol id="t-misi"></ol></div></div>
+  <div class="box" id="b-tujuan"><h2>Tujuan</h2><p id="t-tujuan"></p></div>
+  <h2>Pengurus</h2><p id="periode" style="margin:-6px 0 14px;color:var(--g);font-weight:700"></p><div class="row" id="pengurus"></div>
+  <h2>Program dan agenda</h2><div class="tbl" id="agenda"></div></div></section>
+
+<section class="page" id="p-berita"><div class="ph"><h1>Berita dan Informasi</h1></div><div class="body"><div class="row" id="berita"></div><p class="more"><button class="btn big" id="moreBerita">Muat 6 berita lagi</button></p></div></section>
+<section class="page" id="p-galeri"><div class="ph"><h1>Galeri Foto dan Video</h1></div><div class="body"><div class="gal" id="galeri"></div></div></section>
+<section class="page" id="p-materi"><div class="ph"><h1>Materi Pembelajaran</h1></div><div class="body"><div class="row" id="materi"></div></div></section>
+<section class="page" id="p-unduhan"><div class="ph"><h1>Unduhan Dokumen</h1></div><div class="body"><div class="tbl" id="unduhan"></div></div></section>
+<section class="page" id="p-kontak"><div class="ph"><h1>Kontak dan Lokasi</h1></div><div class="body"><div class="row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="box"><h2>Hubungi pengurus</h2><p id="k-info"></p><p style="margin:14px 0"><a class="btn big" id="k-wa" target="_blank" rel="noopener">Chat via WhatsApp</a></p>
+    <h2 style="font-size:19px;margin-top:20px">Kirim pesan</h2><input id="f-nama" placeholder="Nama" autocomplete="name"><input id="f-hp" placeholder="Nomor WhatsApp" inputmode="tel" autocomplete="tel"><textarea id="f-pesan" rows="3" placeholder="Pesan"></textarea><button class="btn big dk" id="f-kirim">Kirim pesan</button></div>
+  <div class="box" id="k-peta" style="padding:0;overflow:hidden;min-height:320px;background:var(--soft);display:grid;place-items:center">Peta lokasi sekretariat</div></div></div></section>
+<section class="page" id="p-login"><div class="body"><div class="box soon"><h2 style="font-size:38px">Segera Hadir</h2><p style="margin:12px 0 22px">Login Guru dan Siswa serta Dashboard Administrasi sedang disiapkan untuk tahap berikutnya.</p><a class="btn big dk" href="#/beranda" data-go="beranda">Kembali ke Beranda</a></div></div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="lb"><img alt=""></dialog><div class="toast" id="toast"></div>
+
+<script>
+/* ===== Konfigurasi ===== */
+// Di GAS kosongkan. Di GitHub Pages isi dengan URL web app berakhiran /exec.
+const API_URL = '';
+const CACHE_NAME = 'kkg_data_v1';
+const DEMO = {pengaturan:{moto:'Bersama Maju, Berbagi, Berprestasi',lokasi:'Kecamatan Gayamsari, Semarang',slogan:'Sinergi Guru PAI untuk Pendidikan Berkualitas Menuju Generasi Islami, Cerdas dan Berakhlak Mulia',profil:'KKG PAI Kecamatan Gayamsari adalah wadah komunikasi, koordinasi, dan kolaborasi para guru Pendidikan Agama Islam tingkat SD se-Kecamatan Gayamsari, Kota Semarang.'},slider:[{judul:'KKG PAI',slogan:'Sinergi Guru PAI untuk Pendidikan Berkualitas Menuju Generasi Islami, Cerdas dan Berakhlak Mulia',url_foto:''}],pengurus:[],agenda:[],berita:[],galeri:[],dokumen:[],statistik:[]};
+
+/* ===== Util ===== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url = u => /^https:\/\//i.test(u || '') ? esc(u) : '';
+const img = (u, alt = '') => url(u) ? `<img src="${url(u)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
+const tgl = d => { try { return new Date(d + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}); } catch (e) { return d; } };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3200); };
+const show = (id, on) => $(id).classList.toggle('empty', !on);
+const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+
+const MENU = [
+ ['beranda','Beranda','<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>'],
+ ['profil','Profil','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 010 7M18 14c2.500.700 3.500 2.700 3.500 6"/>'],
+ ['berita','Berita dan Informasi','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
+ ['galeri','Galeri Foto/Video','<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.800"/><path d="M3 17l5-4 4 3 3-2 6 4"/>'],
+ ['materi','Materi Pembelajaran','<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2zM12 6v14"/>'],
+ ['unduhan','Unduhan Dokumen','<path d="M12 3v13M6 11l6 6 6-6M4 21h16"/>'],
+ ['kontak','Kontak dan Lokasi','<path d="M12 21s7-6.500 7-12a7 7 0 00-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'],
+ ['login','Login Guru & Siswa','<path d="M14 4h5a1 1 0 011 1v14a1 1 0 01-1 1h-5M4 12h11M11 8l4 4-4 4"/>'],
+ ['login','Dashboard Administrasi','<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>']
+];
+const NAV = [['beranda','Beranda'],['profil','Profil'],['berita','Berita dan Informasi'],['galeri','Galeri Foto/Video'],['login','Login'],['login','Dashboard'],['materi','Materi Pembelajaran'],['unduhan','Unduhan Dokumen'],['kontak','Kontak dan Lokasi']];
+
+/* ===== Navigasi instan (semua halaman sudah di DOM) ===== */
+let cur = 'beranda';
+function go(p, push = true) {
+  if (!$('#p-' + p)) p = 'beranda';
+  $$('.page').forEach(e => e.classList.toggle('on', e.id === 'p-' + p));
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.go === p));
+  $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
+  cur = p; window.scrollTo(0, 0);
+  if (push) try { history.replaceState(null, '', '#/' + p); } catch (e) {}
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault(); go(a.dataset.go);
+});
+$('#burger').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
+$('#nav').innerHTML = NAV.map(n => `<a href="#/${n[0]}" data-go="${n[0]}">${n[1]}</a>`).join('');
+$('#quick').innerHTML = MENU.map(m => `<a href="#/${m[0]}" data-go="${m[0]}">${ic(m[2])}<span>${m[1]}</span></a>`).join('');
+$('#tgl').textContent = new Date().toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+/* ===== Data: tampil dari cache dulu, segarkan di latar belakang ===== */
+let D = null, shown = 0, last = '';
+function api(action, params) {
+  return new Promise((ok, no) => {
+    if (window.google && google.script && google.script.run)
+      google.script.run.withSuccessHandler(ok).withFailureHandler(no).apiGet(action, params || {});
+    else if (API_URL)
+      (params ? fetch(API_URL, {method:'POST', body:JSON.stringify({action, ...params})}) : fetch(API_URL + '?action=' + action)).then(r => r.json()).then(ok, no);
+    else ok(action === 'data' ? {ok:true, data:DEMO} : {ok:false, error:'Backend belum tersambung'});
+  });
+}
+function load() {
+  try { const c = localStorage.getItem(CACHE_NAME); if (c) { last = c; render(JSON.parse(c)); } } catch (e) {}
+  if (!D) render(DEMO);
+  api('data').then(r => {
+    if (!r.ok) return;
+    const s = JSON.stringify(r.data); if (s === last) return;
+    last = s; try { localStorage.setItem(CACHE_NAME, s); } catch (e) {}
+    render(r.data);
+  }).catch(() => {});
+}
+
+/* ===== Render ===== */
+function render(d) {
+  D = d; const s = d.pengaturan || {};
+  $('#moto').textContent = s.moto ? '“' + s.moto + '”' : '';
+  document.title = s.nama || 'KKG PAI Kecamatan Gayamsari';
+  if (url(s.logo)) $('#logo').innerHTML = img(s.logo, 'Logo'); 
+  // slider
+  const sl = d.slider && d.slider.length ? d.slider : DEMO.slider;
+  $('#slides').innerHTML = sl.map(x => `<div class="slide"><div class="t"><p class="script">Selamat Datang di Website</p><h1>${esc(x.judul || 'KKG PAI')}</h1><h2>Kecamatan Gayamsari</h2><span class="pill">${esc(x.slogan || s.slogan)}</span></div>${url(x.url_foto) ? `<figure>${img(x.url_foto, x.judul)}</figure>` : '<figure></figure>'}</div>`).join('');
+  $('#dots').innerHTML = sl.map((_, i) => `<button aria-label="Slide ${i + 1}" data-i="${i}"></button>`).join('');
+  idx = 0; slide(0); $('#prev').style.display = $('#next').style.display = sl.length > 1 ? '' : 'none';
+  // beranda
+  $('#h-tentang').className = ''; $('#h-tentang').textContent = s.profil || '';
+  const bn = d.berita || [];
+  $('#h-berita').innerHTML = bn.slice(0, 3).map(n => `<a class="news" ${url(n.url_sumber) ? `href="${url(n.url_sumber)}" target="_blank" rel="noopener"` : ''}>${img(n.url_foto, n.judul)}<span><b>${esc(n.judul)}</b><small>${tgl(n.tanggal)}</small></span></a>`).join('');
+  show('#c-berita', bn.length);
+  const gl = d.galeri || [];
+  $('#h-galeri').innerHTML = gl.slice(0, 4).map(g => img(g.url_foto, g.keterangan)).join(''); show('#c-galeri', gl.length);
+  const st = d.statistik || [];
+  $('#stats').innerHTML = st.filter(x => x.jumlah !== '').map(x => `<div><div class="n">${esc(x.jumlah)}</div>${esc(x.label)}</div>`).join('') +
+    `<div style="font-weight:700">Bersama Membangun<br>Pendidikan Berkualitas</div><div class="script">Mari bersinergi bersama KKG PAI untuk pendidikan yang lebih baik</div><a class="btn big" href="#/kontak" data-go="kontak">Hubungi Kami »</a>`;
+  // profil
+  [['sejarah'], ['visi'], ['tujuan']].forEach(([k]) => { $('#t-' + k).textContent = s[k] || ''; show('#b-' + k, s[k]); });
+  const ms = String(s.misi || '').split('\n').filter(Boolean); $('#t-misi').innerHTML = ms.map(m => `<li>${esc(m)}</li>`).join(''); show('#b-misi', ms.length);
+  $('#periode').textContent = s.periode ? 'Periode ' + s.periode : '';
+  $('#pengurus').innerHTML = (d.pengurus || []).map(p => `<div class="box pg"><div class="av">${img(p.url_foto, p.nama) || 'Foto'}</div><b>${esc(p.nama)}</b><em>${esc(p.jabatan)}</em>${esc(p.sekolah)}</div>`).join('');
+  const ag = d.agenda || [], hari = new Date().toISOString().slice(0, 10), up = ag.filter(a => a.tanggal >= hari);
+  $('#agenda').innerHTML = up.length ? `<div style="overflow-x:auto"><table><tr><th>Tanggal</th><th>Waktu</th><th>Kegiatan</th><th>Tempat</th></tr>${up.map(a => `<tr><td>${tgl(a.tanggal)}</td><td>${esc(a.waktu)}</td><td>${esc(a.kegiatan)}</td><td>${esc(a.tempat)}</td></tr>`).join('')}</table></div>` : '<p style="padding:20px">Belum ada agenda mendatang.</p>';
+  // berita, galeri
+  shown = 0; $('#berita').innerHTML = ''; moreBerita();
+  $('#galeri').innerHTML = gl.map(g => img(g.url_foto, g.keterangan)).join('') + (url(s.video_url) ? `<iframe class="vid" loading="lazy" allowfullscreen src="${url(s.video_url)}"></iframe>` : '') || '<p>Belum ada foto.</p>';
+  // dokumen
+  const dk = d.dokumen || [], mt = dk.filter(x => x.jenis === 'materi'), un = dk.filter(x => x.jenis !== 'materi');
+  $('#materi').innerHTML = mt.map(x => `<div class="box pg" style="text-align:left"><h2>${esc(x.judul)}</h2><p style="margin-bottom:14px">${esc(x.kategori)}</p>${url(x.url_berkas) ? `<a class="btn" href="${url(x.url_berkas)}" target="_blank" rel="noopener">Buka di Drive</a>` : ''}</div>`).join('') || '<p>Belum ada materi.</p>';
+  $('#unduhan').innerHTML = un.length ? `<div style="overflow-x:auto"><table><tr><th>Dokumen</th><th>Kategori</th><th>Berkas</th></tr>${un.map(x => `<tr><td>${esc(x.judul)}</td><td>${esc(x.kategori)}</td><td>${url(x.url_berkas) ? `<a href="${url(x.url_berkas)}" target="_blank" rel="noopener">Buka di Drive</a>` : ''}</td></tr>`).join('')}</table></div>` : '<p style="padding:20px">Belum ada dokumen.</p>';
+  // kontak + footer
+  const wa = String(s.wa || '').replace(/\D/g, '').replace(/^0/, '62');
+  $('#k-info').innerHTML = `${s.wa ? 'WhatsApp: ' + esc(s.wa) + '<br>' : ''}${s.email ? 'Email: <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a><br>' : ''}${s.alamat ? 'Sekretariat: ' + esc(s.alamat) : ''}`;
+  const k = $('#k-wa'); k.style.display = wa ? '' : 'none'; k.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Assalamu’alaikum, saya ingin bertanya tentang KKG PAI Gayamsari.');
+  if (/^https:\/\/www\.google\.com\/maps\/embed/.test(s.maps_embed || '')) $('#k-peta').innerHTML = `<iframe src="${esc(s.maps_embed)}" loading="lazy" style="border:0;width:100%;height:100%;min-height:320px" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  const soc = [['YouTube', s.youtube], ['Facebook', s.facebook], ['WhatsApp', wa ? 'https://wa.me/' + wa : '']].filter(x => url(x[1])).map(x => `<a href="${url(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ');
+  $('#foot').innerHTML = `<div><b>${esc(s.nama || 'KKG PAI Kecamatan Gayamsari')}</b><br>Kota Semarang</div>${s.telepon || s.wa ? `<div>Telepon / WhatsApp<br>${esc(s.telepon || s.wa)}</div>` : ''}${s.email ? `<div>Email<br>${esc(s.email)}</div>` : ''}${s.alamat ? `<div>Sekretariat<br>${esc(s.alamat)}</div>` : ''}${soc ? `<div>Ikuti kami<br>${soc}</div>` : ''}<div><a href="#/profil" data-go="profil">Pengurus</a><br><a href="#/profil" data-go="profil">Program dan Agenda</a></div><div class="c">© ${new Date().getFullYear()} KKG PAI Kecamatan Gayamsari</div>`;
+}
+function moreBerita() {
+  const bn = (D && D.berita) || [], nx = bn.slice(shown, shown + 6); shown += nx.length;
+  $('#berita').insertAdjacentHTML('beforeend', nx.map(n => `<a class="box ncard" ${url(n.url_sumber) ? `href="${url(n.url_sumber)}" target="_blank" rel="noopener"` : ''}>${img(n.url_foto, n.judul)}<div><b>${esc(n.judul)}</b><br><small>${tgl(n.tanggal)}</small><p>${esc(n.ringkasan)}</p></div></a>`).join(''));
+  $('#moreBerita').parentElement.style.display = shown < bn.length ? '' : 'none';
+  if (!bn.length) $('#berita').innerHTML = '<p>Belum ada berita.</p>';
+}
+$('#moreBerita').onclick = moreBerita;
+
+/* ===== Slider: otomatis, panah, titik, geser sentuh ===== */
+let idx = 0, timer;
+function slide(i) {
+  const n = $$('.slide').length || 1; idx = (i + n) % n;
+  $('#slides').style.transform = `translateX(-${idx * 100}%)`;
+  $$('#dots button').forEach((b, j) => b.classList.toggle('on', j === idx));
+  clearInterval(timer); if (n > 1) timer = setInterval(() => slide(idx + 1), 6000);
+}
+$('#prev').onclick = () => slide(idx - 1); $('#next').onclick = () => slide(idx + 1);
+$('#dots').onclick = e => { if (e.target.dataset.i) slide(+e.target.dataset.i); };
+let x0 = null; const hs = $('.hero');
+hs.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+hs.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) slide(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+
+/* ===== Lightbox foto ===== */
+document.addEventListener('click', e => {
+  const im = e.target.closest('.g4 img,.gal img'); if (!im) return;
+  $('#lb img').src = im.src; $('#lb').showModal();
+});
+$('#lb').onclick = () => $('#lb').close();
+
+/* ===== Form pesan (CRM) ===== */
+$('#f-kirim').onclick = () => {
+  const b = $('#f-kirim'); b.disabled = true;
+  api('pesan', {nama:$('#f-nama').value.trim(), hp:$('#f-hp').value.trim(), pesan:$('#f-pesan').value.trim()})
+    .then(r => { toast(r.ok ? 'Pesan terkirim. Pengurus akan menghubungi Anda.' : (r.error || 'Pesan belum terkirim.')); if (r.ok) ['#f-nama', '#f-hp', '#f-pesan'].forEach(i => $(i).value = ''); })
+    .catch(() => toast('Koneksi bermasalah. Coba lagi.')).finally(() => b.disabled = false);
+};
+
+/* ===== Mulai ===== */
+go((location.hash.match(/#\/(\w+)/) || [])[1] || 'beranda', false);
+addEventListener('hashchange', () => { const p = (location.hash.match(/#\/(\w+)/) || [])[1]; if (p && p !== cur) go(p, false); });
+load();
+</script>
+</body>
+</html>
